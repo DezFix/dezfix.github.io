@@ -33,6 +33,7 @@ window.T = {
     f12t: "Тест ПК", f12d: "Процесор, нагрів, пам'ять, диск (SMART), батарея, відео — з оцінкою та HTML-звітом.",
     "c1": "за посиланням", "c2": "з теки", "c3": "зі звіркою SHA256 архіву релізу",
     admin: "Потрібні права адміністратора — програма перезапуститься сама. Перед запуском кожен файл звіряється з SHA256SUMS.",
+    nocopy: "Кнопки «копіювати» тут немає навмисно: сайт не кладе команди PowerShell у буфер обміну — так роблять шахрайські сторінки (ClickFix). Наберіть команду самі й запускайте лише з цього сайту або з <a href=\"https://github.com/DezFix/PotatoPC\">репозиторію</a>.",
     port: "Портативна версія:", "port.t": "«Обслуговування» → «Створити на флешці…» — працює без інтернету, журнал і звіти зберігаються поруч у data\\."
   },
   en: {
@@ -54,6 +55,7 @@ window.T = {
     f12t: "PC test", f12d: "CPU, thermals, memory, disk (SMART), battery, video — with a score and an HTML report.",
     "c1": "from the link", "c2": "from a folder", "c3": "verifying the release archive SHA256",
     admin: "Needs admin rights — it relaunches itself if needed. Every file is checked against SHA256SUMS before running.",
+    nocopy: "There's no copy button here on purpose: this site never puts PowerShell commands on your clipboard — that's what scam pages do (ClickFix). Type the command yourself and only run it from this site or the <a href=\"https://github.com/DezFix/PotatoPC\">repository</a>.",
     port: "Portable version:", "port.t": "Maintenance → “Create on USB drive…” — works offline, logs and reports are kept next to it in data\\."
   }
 };
@@ -85,13 +87,14 @@ window.T = {
   </section>
 
   <div class="sec rv" id="run"><h2>run</h2><span class="rule"></span><span>powershell · admin</span></div>
-  <pre class="term rv" data-copy="irm https://raw.githubusercontent.com/DezFix/PotatoPC/main/menu.ps1 | iex"><span class="c"># <span data-i18n="c1">по ссылке</span></span>
+  <pre class="term rv"><span class="c"># <span data-i18n="c1">по ссылке</span></span>
 <span class="p">PS&gt; </span>irm https://raw.githubusercontent.com/DezFix/PotatoPC/main/menu.ps1 | iex</pre>
-  <pre class="term rv" data-copy="powershell -STA -NoProfile -ExecutionPolicy Bypass -File menu.ps1"><span class="c"># <span data-i18n="c2">из папки</span></span>
+  <pre class="term rv"><span class="c"># <span data-i18n="c2">из папки</span></span>
 <span class="p">PS&gt; </span>powershell -STA -NoProfile -ExecutionPolicy Bypass -File menu.ps1</pre>
   <pre class="term rv"><span class="c"># <span data-i18n="c3">со сверкой SHA256 архива релиза</span></span>
 <span class="p">PS&gt; </span>.\Install-PotatoPC.ps1 -ExpectedHash '&lt;SHA256_ZIP&gt;'</pre>
   <p class="note rv" data-i18n="admin">Нужны права администратора — программа перезапустится сама. Перед запуском каждый файл сверяется с SHA256SUMS.</p>
+  <p class="note rv" data-i18n-html="nocopy">Кнопки «копировать» здесь нет специально: сайт не кладёт команды PowerShell в буфер обмена — так делают мошеннические страницы (ClickFix). Наберите команду сами и запускайте только с этого сайта или из <a href="https://github.com/DezFix/PotatoPC">репозитория</a>.</p>
 
   <div class="sec rv"><h2 data-i18n="c.feat">возможности</h2><span class="rule"></span></div>
   <div class="feats rv">
