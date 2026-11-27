@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctopusBridge — перевод и моддинг игр</title>
+<meta name="description" content="OctopusBridge — перевод и моддинг игр на RPG Maker, Ren'Py, Tyrano и Twine для Windows: пакетный AI-перевод, глоссарий, читы, редактор карт и сохранений.">
+<meta property="og:title" content="OctopusBridge — game translation & modding tool">
+<meta property="og:image" content="https://raw.githubusercontent.com/DezFix/OctopusBridge/HEAD/assets/screenshots/translate.png">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+window.T = {
+  uk: {
+    title: "OctopusBridge — переклад і модинг ігор",
+    tag: "Переклад і модинг ігор на Twine, Ren'Py, RPG Maker і Tyrano.",
+    lead: "Текст витягується з файлів гри, перекладається пачками й записується назад до запуску — без ручного копіювання та правок вихідників.",
+    exe: "↓ завантажити exe",
+    wip: "Активна розробка.", "wip.t": "Можливі баги та зламаний переклад, особливо на Twine. Завжди робіть копію гри перед перекладом.",
+    f1t: "Швидкий пакетний переклад", f1d: "До 100 рядків у пачці, кілька пачок паралельно — ~28 600 рядків/хв на безкоштовних ендпоінтах Google.",
+    f2t: "Безкоштовно або з AI", f2d: "Без ключів і реєстрації (Google/Bing). Для великих обсягів — будь-який OpenAI-сумісний API.",
+    f3t: "Чити та інструменти", f3d: "Змінні, золото, телепорт, редактор карт і збережень, браузер ресурсів, патч шрифтів.",
+    f4t: "Глосарій і пам'ять перекладів", f4d: "Спільна SQLite-база на всі проєкти, автоматичне маскування ігрових кодів (\\C[8], <center>…).",
+    f5t: "AI-коректор", f5d: "Шліфує переклад з урахуванням глосарію й контексту та показує diff перед застосуванням.",
+    f6t: "Охайний UI", f6d: "Темна тема, RU/EN, трей, drag-and-drop, вбудований changelog.",
+    eng: "рушії", st: "статус",
+    s1: "<b>Відкрийте гру</b> — перетягніть теку або Game.exe у вікно (або вкладка «Проєкти»).",
+    s2: "<b>Перекладіть</b> — вкладка «Переклад файлів»: витягнути текст → Перекласти → Застосувати.",
+    s3: "<b>Чити, карти, сейви</b> — у вкладках рушія після відкриття проєкту.",
+    req: "Windows 10/11 x64 · ~500 МБ. EXE не підписаний — SmartScreen: «Докладніше» → «Виконати однаково»."
+  },
+  en: {
+    title: "OctopusBridge — game translation & modding",
+    tag: "Translate and mod Twine, Ren'Py, RPG Maker and Tyrano games.",
+    lead: "Text is extracted from the game files, translated in batches and written back before launch — no manual copy-pasting, no hand-editing the game's sources.",
+    exe: "↓ download exe",
+    wip: "Work in progress.", "wip.t": "Bugs and broken translations are possible, especially on Twine. Always back up the game before translating.",
+    f1t: "Fast batch translation", f1d: "Up to 100 lines per batch, several batches in parallel — ~28,600 lines/min on Google's free endpoints.",
+    f2t: "Free or AI-powered", f2d: "No keys, no sign-up (Google/Bing). For heavy workloads, any OpenAI-compatible API.",
+    f3t: "Cheats & tools", f3d: "Variables, gold, teleport, map and save editors, resource browser, font patch.",
+    f4t: "Glossary & translation memory", f4d: "One SQLite database shared by all projects, automatic game-code masking (\\C[8], <center>…).",
+    f5t: "AI corrector", f5d: "Polishes translations using glossary and context, and shows a diff to review before applying.",
+    f6t: "Clean UI", f6d: "Dark theme, RU/EN, system tray, drag-and-drop, built-in changelog.",
+    eng: "engine", st: "status",
+    s1: "<b>Open a game</b> — drop the folder or Game.exe into the window (or use the Projects tab).",
+    s2: "<b>Translate</b> — File translation tab: extract text → Translate → Apply.",
+    s3: "<b>Cheats, maps, saves</b> — in the engine tabs once a project is open.",
+    req: "Windows 10/11 x64 · ~500 MB. The EXE is unsigned — SmartScreen: “More info” → “Run anyway”."
+  }
+};
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/">dezfix <span>/ octopusbridge</span></a>
+    <span class="sp"></span>
+    <span class="links"><a href="/" data-i18n="c.all">← все проекты</a><a href="https://github.com/DezFix/OctopusBridge">github ↗</a></span>
+    <span class="lang"><button data-lang="ru">ru</button><button data-lang="uk">ua</button><button data-lang="en">en</button></span>
+  </nav>
+
+  <section class="phero">
+    <div class="prompt"><b>dezfix@github</b>:<span class="c-info">~/projects/octopusbridge</span>$ cat README.md</div>
+    <div class="id">
+      <img src="https://raw.githubusercontent.com/DezFix/OctopusBridge/HEAD/assets/ico.ico" alt="OctopusBridge">
+      <div><h1>OctopusBridge <span class="badge" data-rel="DezFix/OctopusBridge">7.36</span></h1><span class="c-mut">windows · python · GPL-3.0</span></div>
+    </div>
+    <p class="tagline" data-i18n="tag">Перевод и моддинг игр на Twine, Ren'Py, RPG Maker и Tyrano.</p>
+    <p class="lead" data-i18n="lead">Текст вытаскивается из файлов игры, переводится пачками и записывается обратно до запуска — без ручного копирования и правки исходников.</p>
+    <div class="flags"><span>batch</span><span>openai-compatible</span><span>glossary</span><span>cheats</span><span>save-editor</span></div>
+    <div class="acts">
+      <a class="btn pri" href="https://github.com/DezFix/OctopusBridge/releases/latest" data-i18n="exe">↓ скачать exe</a>
+      <a class="btn" href="https://github.com/DezFix/OctopusBridge">github</a>
+    </div>
+    <div class="note" data-i18n="req">Windows 10/11 x64 · ~500 МБ. EXE не подписан — SmartScreen: «Подробнее» → «Выполнить в любом случае».</div>
+  </section>
+
+  <div class="callout rv"><b data-i18n="wip">Активная разработка.</b> <span data-i18n="wip.t">Возможны баги и сломанный перевод, особенно на Twine. Всегда делайте копию игры перед переводом.</span></div>
+
+  <div class="sec rv"><h2 data-i18n="c.shots">скриншоты</h2><span class="rule"></span><span class="shots-hint" data-i18n="c.hint">← листайте, клик — увеличить →</span></div>
+  <div class="shots wide rv">
+    <img src="https://raw.githubusercontent.com/DezFix/OctopusBridge/HEAD/assets/screenshots/translate.png" alt="Translation">
+    <img src="https://raw.githubusercontent.com/DezFix/OctopusBridge/HEAD/assets/screenshots/home.png" alt="Projects">
+    <img src="https://raw.githubusercontent.com/DezFix/OctopusBridge/HEAD/assets/screenshots/main.png" alt="Main window">
+    <img src="https://raw.githubusercontent.com/DezFix/OctopusBridge/HEAD/assets/screenshots/Cheats-rpg.png" alt="RPG Maker cheats">
+    <img src="https://raw.githubusercontent.com/DezFix/OctopusBridge/HEAD/assets/screenshots/Map-rpg.png" alt="Map editor">
+    <img src="https://raw.githubusercontent.com/DezFix/OctopusBridge/HEAD/assets/screenshots/Resource.png" alt="Resource browser">
+    <img src="https://raw.githubusercontent.com/DezFix/OctopusBridge/HEAD/assets/screenshots/Save%20editor%20Tvine.png" alt="Save editor">
+  </div>
+
+  <div class="sec rv"><h2 data-i18n="c.feat">возможности</h2><span class="rule"></span></div>
+  <div class="feats rv">
+    <div><h3 data-i18n="f1t">Быстрый пакетный перевод</h3><p data-i18n="f1d">До 100 строк в пачке, несколько пачек параллельно — ~28 600 строк/мин на бесплатных эндпоинтах Google.</p></div>
+    <div><h3 data-i18n="f2t">Бесплатно или с AI</h3><p data-i18n="f2d">Без ключей и регистрации (Google/Bing). Для больших объёмов — любой OpenAI-совместимый API.</p></div>
+    <div><h3 data-i18n="f3t">Читы и инструменты</h3><p data-i18n="f3d">Переменные, золото, телепорт, редактор карт и сохранений, браузер ресурсов, патч шрифтов.</p></div>
+    <div><h3 data-i18n="f4t">Глоссарий и память переводов</h3><p data-i18n="f4d">Общая SQLite-база на все проекты, автоматическое маскирование игровых кодов (\C[8], &lt;center&gt;…).</p></div>
+    <div><h3 data-i18n="f5t">AI-корректор</h3><p data-i18n="f5d">Шлифует перевод с учётом глоссария и контекста и показывает diff перед применением.</p></div>
+    <div><h3 data-i18n="f6t">Аккуратный UI</h3><p data-i18n="f6d">Тёмная тема, RU/EN, трей, drag-and-drop, встроенный changelog.</p></div>
+  </div>
+
+  <div class="sec rv"><h2>engines</h2><span class="rule"></span></div>
+  <table class="tbl rv">
+    <tr><th data-i18n="eng">движок</th><th data-i18n="st">статус</th></tr>
+    <tr><td>RPG Maker MV / MZ</td><td class="ok">stable <span class="c-mut">· incl. Electron app.asar</span></td></tr>
+    <tr><td>Ren'Py</td><td class="ok">stable</td></tr>
+    <tr><td>TyranoScript / TyranoBuilder</td><td class="ok">supported</td></tr>
+    <tr><td>Twine (SugarCube)</td><td class="exp">experimental</td></tr>
+    <tr><td>Wolf RPG Editor</td><td class="exp">experimental <span class="c-mut">· text + font, no cheats</span></td></tr>
+  </table>
+
+  <div class="sec rv"><h2>quick start</h2><span class="rule"></span></div>
+  <ol class="steps rv">
+    <li><span data-i18n-html="s1"><b>Откройте игру</b> — перетащите папку или Game.exe в окно (или вкладка «Проекты»).</span></li>
+    <li><span data-i18n-html="s2"><b>Переведите</b> — вкладка «Перевод файлов»: извлечь текст → Перевести → Применить.</span></li>
+    <li><span data-i18n-html="s3"><b>Читы, карты, сейвы</b> — во вкладках движка после открытия проекта.</span></li>
+  </ol>
+
+  <div class="sec rv" id="support"><h2>support</h2><span class="rule"></span></div>
+  <div class="support rv">
+    <p><b data-i18n="c.sup.title">Всё делает один человек в свободное время.</b><br><span data-i18n="c.sup.text">Если что-то пригодилось — можно закинуть на кофе.</span></p>
+    <a class="btn pri" href="https://ko-fi.com/dezfix">☕ ko-fi.com/dezfix</a>
+  </div>
+
+  <footer>
+    <span>© 2026 dezfix · OctopusBridge · GPL-3.0</span>
+    <span><a href="/" data-i18n="c.all">← все проекты</a> · <a href="https://github.com/DezFix/OctopusBridge">github</a></span>
+  </footer>
+</div>
+</body>
+</html>

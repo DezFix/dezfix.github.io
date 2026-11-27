@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TN — заметки в виде чата для Android</title>
+<meta name="description" content="TN — заметки, которые выглядят как чат в Telegram: темы, хэштеги, голосовые, задачи с напоминаниями, канбан и виджеты. Android, open source.">
+<meta property="og:title" content="TN — notes that feel like a Telegram chat">
+<meta property="og:image" content="https://raw.githubusercontent.com/DezFix/TN/HEAD/assets/IconKitchen-Output/android/play_store_512.png">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+window.T = {
+  uk: {
+    title: "TN — нотатки у вигляді чату для Android",
+    tag: "Нотатки, схожі на чат у Telegram.",
+    lead: "Розмова із самим собою: чати-теми замість тек, повідомлення замість файлів. Ідеї, списки справ, фото, голосові — розкладені за темами, з нагадуваннями та #тегами. Усе зберігається локально.",
+    apk: "↓ завантажити apk",
+    f1t: "Чати-теми", f1d: "Чотири типи: нотатки, задачі, RSS-канал і канбан. Назва, іконка й колір — на ваш смак.",
+    f2t: "Хештеги", f2d: "#теги підсвічуються в тексті, збираються під повідомленням, по них працюють пошук і екран тегів.",
+    f3t: "Задачі та нагадування", f3d: "Дата, час, повтор (щодня, будні, свої дні, щомісяця) і пріоритет. «Відкласти» і «Готово» прямо зі шторки.",
+    f4t: "Канбан (beta)", f4d: "Колонки, свайп картки в наступну, чек-листи з дедлайнами, скасування видалення.",
+    f5t: "Віджети", f5d: "Задачі на сьогодні з чекбоксами та віджет канбан-дошки на головному екрані.",
+    f6t: "Пошук", f6d: "По всіх чатах, тегах і пунктах чек-листів — результат відкривається рівно на потрібному повідомленні.",
+    f7t: "Теки та агенда", f7d: "Свої набори чатів, «Найближче» з групуванням по днях, архів і закріплені.",
+    f8t: "Голосові та медіа", f8d: "Фото, файли й голосові повідомлення поруч із текстом, як у месенджері.",
+    f9t: "Без втрат", f9d: "Замість діалогу підтвердження — плашка «Видалено · Скасувати» з таймером.",
+    s1: "<b>Завантажте APK</b> з <a href=\"https://github.com/DezFix/TN/releases/latest\">релізів</a> і встановіть.",
+    s2: "<b>Створіть перший чат</b> — велика кнопка на порожньому екрані або ✎ унизу праворуч.",
+    s3: "<b>Довге натискання</b> на іконку TN — швидка нотатка або агенда одразу.",
+    priv: "Нотатки й медіа зберігаються локально. Мережа — лише для перевірки оновлень на GitHub, RSS і прев'ю посилань; анонімні звіти про збої вимикаються в налаштуваннях."
+  },
+  en: {
+    title: "TN — chat-style notes for Android",
+    tag: "Notes that feel like a Telegram chat.",
+    lead: "A conversation with yourself: topic chats instead of folders, messages instead of files. Ideas, to-dos, photos and voice notes sorted by topic, with reminders and #tags. Everything is stored locally.",
+    apk: "↓ download apk",
+    f1t: "Topic chats", f1d: "Four types: notes, tasks, RSS channel and kanban. Pick the name, icon and color.",
+    f2t: "Hashtags", f2d: "#tags are highlighted in text, collected under the message and power search and the tags screen.",
+    f3t: "Tasks & reminders", f3d: "Date, time, repeat (daily, weekdays, custom days, monthly) and priority. Postpone and Done right from the shade.",
+    f4t: "Kanban (beta)", f4d: "Columns, swipe a card to the next one, checklists with deadlines, undo on delete.",
+    f5t: "Widgets", f5d: "Today's tasks with checkboxes and a kanban board widget on your home screen.",
+    f6t: "Search", f6d: "Across all chats, tags and checklist items — a result opens exactly at that message.",
+    f7t: "Folders & agenda", f7d: "Custom chat sets, Upcoming grouped by day, archive and pins.",
+    f8t: "Voice & media", f8d: "Photos, files and voice messages next to your text, just like a messenger.",
+    f9t: "Nothing lost", f9d: "No confirmation dialogs — a “Deleted · Undo” pill with a countdown instead.",
+    s1: "<b>Download the APK</b> from <a href=\"https://github.com/DezFix/TN/releases/latest\">releases</a> and install it.",
+    s2: "<b>Create your first chat</b> — the big button on the empty screen or ✎ at the bottom right.",
+    s3: "<b>Long-press</b> the TN icon for a quick note or the agenda.",
+    priv: "Notes and media stay on the device. The network is used only for GitHub update checks, RSS and link previews; anonymous crash reports can be turned off in settings."
+  }
+};
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/">dezfix <span>/ tn</span></a>
+    <span class="sp"></span>
+    <span class="links"><a href="/" data-i18n="c.all">← все проекты</a><a href="https://github.com/DezFix/TN">github ↗</a></span>
+    <span class="lang"><button data-lang="ru">ru</button><button data-lang="uk">ua</button><button data-lang="en">en</button></span>
+  </nav>
+
+  <section class="phero">
+    <div class="prompt"><b>dezfix@github</b>:<span class="c-info">~/projects/tn</span>$ cat README.md</div>
+    <div class="id">
+      <img src="https://raw.githubusercontent.com/DezFix/TN/HEAD/assets/IconKitchen-Output/android/play_store_512.png" alt="TN">
+      <div><h1>TN <span class="badge" data-rel="DezFix/TN">v1.31.0</span></h1><span class="c-mut">android · flutter</span></div>
+    </div>
+    <p class="tagline" data-i18n="tag">Заметки, которые выглядят как чат в Telegram.</p>
+    <p class="lead" data-i18n="lead">Разговор с самим собой: чаты-темы вместо папок, сообщения вместо файлов. Идеи, списки дел, фото, голосовые — разложены по темам, с напоминаниями и #тегами. Всё хранится локально.</p>
+    <div class="flags"><span>topics</span><span>#tags</span><span>reminders</span><span>kanban</span><span>widgets</span><span>rss</span></div>
+    <div class="acts">
+      <a class="btn pri" href="https://github.com/DezFix/TN/releases/latest" data-i18n="apk">↓ скачать apk</a>
+      <a class="btn" href="https://github.com/DezFix/TN">github</a>
+    </div>
+  </section>
+
+  <div class="sec rv"><h2 data-i18n="c.shots">скриншоты</h2><span class="rule"></span><span class="shots-hint" data-i18n="c.hint">← листайте, клик — увеличить →</span></div>
+  <div class="shots rv">
+    <img src="https://raw.githubusercontent.com/DezFix/TN/HEAD/doc/screen/08_chat_list.png" alt="Chat list">
+    <img src="https://raw.githubusercontent.com/DezFix/TN/HEAD/doc/screen/04_chat_notes.png" alt="Notes chat">
+    <img src="https://raw.githubusercontent.com/DezFix/TN/HEAD/doc/screen/09_schedule.png" alt="Schedule">
+    <img src="https://raw.githubusercontent.com/DezFix/TN/HEAD/doc/screen/10_chat_tasks.png" alt="Tasks">
+    <img src="https://raw.githubusercontent.com/DezFix/TN/HEAD/doc/screen/11_search.png" alt="Search">
+    <img src="https://raw.githubusercontent.com/DezFix/TN/HEAD/doc/screen/03_new_chat.png" alt="New chat">
+    <img src="https://raw.githubusercontent.com/DezFix/TN/HEAD/doc/screen/07_undo.png" alt="Undo">
+    <img src="https://raw.githubusercontent.com/DezFix/TN/HEAD/doc/screen/01_settings.png" alt="Settings">
+  </div>
+
+  <div class="sec rv"><h2 data-i18n="c.feat">возможности</h2><span class="rule"></span></div>
+  <div class="feats rv">
+    <div><h3 data-i18n="f1t">Чаты-темы</h3><p data-i18n="f1d">Четыре типа: заметки, задачи, RSS-канал и канбан. Название, иконка и цвет — на ваш вкус.</p></div>
+    <div><h3 data-i18n="f2t">Хэштеги</h3><p data-i18n="f2d">#теги подсвечиваются в тексте, собираются под сообщением, по ним работают поиск и экран тегов.</p></div>
+    <div><h3 data-i18n="f3t">Задачи и напоминания</h3><p data-i18n="f3d">Дата, время, повтор (каждый день, будни, свои дни, ежемесячно) и приоритет. «Отложить» и «Готово» прямо из шторки.</p></div>
+    <div><h3 data-i18n="f4t">Канбан (beta)</h3><p data-i18n="f4d">Колонки, свайп карточки в следующую, чек-листы с дедлайнами, отмена удаления.</p></div>
+    <div><h3 data-i18n="f5t">Виджеты</h3><p data-i18n="f5d">Задачи на сегодня с чекбоксами и виджет канбан-доски на рабочем столе.</p></div>
+    <div><h3 data-i18n="f6t">Поиск</h3><p data-i18n="f6d">По всем чатам, тегам и пунктам чек-листов — результат открывается ровно на нужном сообщении.</p></div>
+    <div><h3 data-i18n="f7t">Папки и агенда</h3><p data-i18n="f7d">Свои наборы чатов, «Ближайшее» с группировкой по дням, архив и закреплённые.</p></div>
+    <div><h3 data-i18n="f8t">Голосовые и медиа</h3><p data-i18n="f8d">Фото, файлы и голосовые сообщения рядом с текстом, как в мессенджере.</p></div>
+    <div><h3 data-i18n="f9t">Без потерь</h3><p data-i18n="f9d">Вместо диалога подтверждения — плашка «Удалено · Отменить» с таймером.</p></div>
+  </div>
+
+  <div class="sec rv"><h2 data-i18n="c.install">установка</h2><span class="rule"></span></div>
+  <ol class="steps rv">
+    <li><span data-i18n-html="s1"><b>Скачайте APK</b> из <a href="https://github.com/DezFix/TN/releases/latest">релизов</a> и установите.</span></li>
+    <li><span data-i18n-html="s2"><b>Создайте первый чат</b> — большая кнопка на пустом экране или ✎ внизу справа.</span></li>
+    <li><span data-i18n-html="s3"><b>Долгое нажатие</b> на иконку TN — быстрая заметка или агенда сразу.</span></li>
+  </ol>
+  <p class="note rv" data-i18n="priv">Заметки и медиа хранятся локально. Сеть — только для проверки обновлений на GitHub, RSS и превью ссылок; анонимные отчёты о сбоях отключаются в настройках.</p>
+
+  <div class="sec rv" id="support"><h2>support</h2><span class="rule"></span></div>
+  <div class="support rv">
+    <p><b data-i18n="c.sup.title">Всё делает один человек в свободное время.</b><br><span data-i18n="c.sup.text">Если что-то пригодилось — можно закинуть на кофе.</span></p>
+    <a class="btn pri" href="https://ko-fi.com/dezfix">☕ ko-fi.com/dezfix</a>
+  </div>
+
+  <footer>
+    <span>© 2026 dezfix · TN</span>
+    <span><a href="/" data-i18n="c.all">← все проекты</a> · <a href="https://github.com/DezFix/TN">github</a></span>
+  </footer>
+</div>
+</body>
+</html>

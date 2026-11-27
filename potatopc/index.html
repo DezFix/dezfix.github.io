@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PotatoPC — ускорение и обслуживание Windows</title>
+<meta name="description" content="PotatoPC — ускорение, очистка, защита и проверка Windows 10/11 для слабых ПК. Твики с откатом, портативный режим, тест железа.">
+<meta property="og:title" content="PotatoPC — Windows tune-up for low-end PCs">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+window.T = {
+  uk: {
+    title: "PotatoPC — прискорення та обслуговування Windows",
+    tag: "Прискорення, очищення, захист і перевірка Windows 10/11.",
+    lead: "Насамперед для слабких ПК. Оцінка системи 0–100 за швидкістю, чистотою, приватністю й безпекою, список проблем і кнопка «Оптимізувати». Кожну зміну можна відкотити.",
+    run: "запуск", gh: "github",
+    f1t: "Твіки", f1d: "Плагіни з пресетами «Слабкий ПК», «Офіс», «Ігри», статус «застосовано», відкат розділу.",
+    f2t: "Очищення", f2d: "Temp, кеші браузерів, ігор і програм, кошик, шейдери. Користувацькі теки захищені.",
+    f3t: "Реєстр без магії", f3d: "Вірусні блокування, автозавантаження в нікуди, биті пункти меню. Копія перед зміною.",
+    f4t: "Автозавантаження", f4d: "Програми, задачі й служби з оцінкою впливу та часом завантаження Windows.",
+    f5t: "Програми", f5d: "Встановлення й оновлення через winget (поставить його сам), «Майстерня» з установником Office.",
+    f6t: "Видалення програм", f6d: "Пакетне й тихе видалення, пошук залишків у теках, реєстрі та ярликах.",
+    f7t: "Драйвери", f7d: "Підписані драйвери з Microsoft Update, пристрої з помилками, бекап і відновлення.",
+    f8t: "Мережа", f8d: "Замір швидкості, покрокова діагностика з вердиктом, скидання DNS/проксі/Winsock, безпечний DNS.",
+    f9t: "Користувачі", f9d: "Облікові записи, автовхід і файли на диску D:, що переживають перевстановлення Windows.",
+    f10t: "Захист", f10d: "Захисник Windows, налаштування безпеки, викрадення браузера (пошуковик, розширення, політики).",
+    f11t: "Обслуговування", f11d: "DISM+SFC, диск, мережа, Центр оновлення, кеш значків, Store, автообслуговування за розкладом.",
+    f12t: "Тест ПК", f12d: "Процесор, нагрів, пам'ять, диск (SMART), батарея, відео — з оцінкою та HTML-звітом.",
+    "c1": "за посиланням", "c2": "з теки", "c3": "зі звіркою SHA256 архіву релізу",
+    admin: "Потрібні права адміністратора — програма перезапуститься сама. Перед запуском кожен файл звіряється з SHA256SUMS.",
+    port: "Портативна версія:", "port.t": "«Обслуговування» → «Створити на флешці…» — працює без інтернету, журнал і звіти зберігаються поруч у data\\."
+  },
+  en: {
+    title: "PotatoPC — Windows tune-up and maintenance",
+    tag: "Speed up, clean, protect and check Windows 10/11.",
+    lead: "Built for low-end PCs first. A 0–100 system score for speed, cleanliness, privacy and security, a list of issues and an Optimize button. Every change can be rolled back.",
+    run: "run", gh: "github",
+    f1t: "Tweaks", f1d: "Plugins with Low-end PC / Office / Gaming presets, “applied” status, per-section rollback.",
+    f2t: "Cleanup", f2d: "Temp, browser, game and app caches, recycle bin, shaders. User folders are protected.",
+    f3t: "Registry, no snake oil", f3d: "Malware locks, startup entries pointing nowhere, broken menu items. Backup before every change.",
+    f4t: "Startup", f4d: "Programs, tasks and services with impact rating and Windows boot time.",
+    f5t: "Apps", f5d: "Install and update via winget (installs it if missing), a Workshop with an Office installer.",
+    f6t: "Uninstall", f6d: "Batch and silent removal, leftover search in folders, registry and shortcuts.",
+    f7t: "Drivers", f7d: "Signed drivers from Microsoft Update, faulty devices, backup and restore.",
+    f8t: "Network", f8d: "Speed test, step-by-step diagnostics with a verdict, DNS/proxy/Winsock reset, secure DNS.",
+    f9t: "Users", f9d: "Accounts, auto-login and user files on drive D: that survive a Windows reinstall.",
+    f10t: "Protection", f10d: "Windows Defender, security settings, browser hijack checks (search engine, extensions, policies).",
+    f11t: "Maintenance", f11d: "DISM+SFC, disk, network, Windows Update, icon cache, Store, scheduled maintenance.",
+    f12t: "PC test", f12d: "CPU, thermals, memory, disk (SMART), battery, video — with a score and an HTML report.",
+    "c1": "from the link", "c2": "from a folder", "c3": "verifying the release archive SHA256",
+    admin: "Needs admin rights — it relaunches itself if needed. Every file is checked against SHA256SUMS before running.",
+    port: "Portable version:", "port.t": "Maintenance → “Create on USB drive…” — works offline, logs and reports are kept next to it in data\\."
+  }
+};
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/">dezfix <span>/ potatopc</span></a>
+    <span class="sp"></span>
+    <span class="links"><a href="/" data-i18n="c.all">← все проекты</a><a href="https://github.com/DezFix/PotatoPC">github ↗</a></span>
+    <span class="lang"><button data-lang="ru">ru</button><button data-lang="uk">ua</button><button data-lang="en">en</button></span>
+  </nav>
+
+  <section class="phero">
+    <div class="prompt"><b>dezfix@github</b>:<span class="c-info">~/projects/potatopc</span>$ cat README.md</div>
+    <div class="id">
+      <div style="width:72px;height:72px;border:1px solid var(--line2);background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:34px">🥔</div>
+      <div><h1>PotatoPC <span class="badge">v7</span></h1><span class="c-mut">windows 10/11 · powershell</span></div>
+    </div>
+    <p class="tagline" data-i18n="tag">Ускорение, очистка, защита и проверка Windows 10/11.</p>
+    <p class="lead" data-i18n="lead">В первую очередь для слабых ПК. Оценка системы 0–100 по скорости, чистоте, приватности и безопасности, список проблем и кнопка «Оптимизировать». Любое изменение можно откатить.</p>
+    <div class="flags"><span>rollback</span><span>portable</span><span>winget</span><span>sha256-verified</span></div>
+    <div class="acts">
+      <a class="btn pri" href="#run" data-i18n="run">запуск</a>
+      <a class="btn" href="https://github.com/DezFix/PotatoPC">github</a>
+    </div>
+  </section>
+
+  <div class="sec rv" id="run"><h2>run</h2><span class="rule"></span><span>powershell · admin</span></div>
+  <pre class="term rv" data-copy="irm https://raw.githubusercontent.com/DezFix/PotatoPC/main/menu.ps1 | iex"><span class="c"># <span data-i18n="c1">по ссылке</span></span>
+<span class="p">PS&gt; </span>irm https://raw.githubusercontent.com/DezFix/PotatoPC/main/menu.ps1 | iex</pre>
+  <pre class="term rv" data-copy="powershell -STA -NoProfile -ExecutionPolicy Bypass -File menu.ps1"><span class="c"># <span data-i18n="c2">из папки</span></span>
+<span class="p">PS&gt; </span>powershell -STA -NoProfile -ExecutionPolicy Bypass -File menu.ps1</pre>
+  <pre class="term rv"><span class="c"># <span data-i18n="c3">со сверкой SHA256 архива релиза</span></span>
+<span class="p">PS&gt; </span>.\Install-PotatoPC.ps1 -ExpectedHash '&lt;SHA256_ZIP&gt;'</pre>
+  <p class="note rv" data-i18n="admin">Нужны права администратора — программа перезапустится сама. Перед запуском каждый файл сверяется с SHA256SUMS.</p>
+
+  <div class="sec rv"><h2 data-i18n="c.feat">возможности</h2><span class="rule"></span></div>
+  <div class="feats rv">
+    <div><h3 data-i18n="f1t">Твики</h3><p data-i18n="f1d">Плагины с пресетами «Слабый ПК», «Офис», «Игры», статус «применено», откат раздела.</p></div>
+    <div><h3 data-i18n="f2t">Очистка</h3><p data-i18n="f2d">Temp, кэши браузеров, игр и программ, корзина, шейдеры. Пользовательские папки защищены.</p></div>
+    <div><h3 data-i18n="f3t">Реестр без магии</h3><p data-i18n="f3d">Вирусные блокировки, автозагрузка в никуда, битые пункты меню. Копия перед изменением.</p></div>
+    <div><h3 data-i18n="f4t">Автозагрузка</h3><p data-i18n="f4d">Программы, задачи и службы с оценкой влияния и временем загрузки Windows.</p></div>
+    <div><h3 data-i18n="f5t">Программы</h3><p data-i18n="f5d">Установка и обновления через winget (поставит его сам), «Мастерская» с установщиком Office.</p></div>
+    <div><h3 data-i18n="f6t">Удаление программ</h3><p data-i18n="f6d">Пакетное и тихое удаление, поиск остатков в папках, реестре и ярлыках.</p></div>
+    <div><h3 data-i18n="f7t">Драйверы</h3><p data-i18n="f7d">Подписанные драйверы из Microsoft Update, устройства с ошибками, бэкап и восстановление.</p></div>
+    <div><h3 data-i18n="f8t">Сеть</h3><p data-i18n="f8d">Замер скорости, пошаговая диагностика с вердиктом, сброс DNS/прокси/Winsock, безопасный DNS.</p></div>
+    <div><h3 data-i18n="f9t">Пользователи</h3><p data-i18n="f9d">Учётные записи, автовход и файлы на диске D:, которые переживают переустановку Windows.</p></div>
+    <div><h3 data-i18n="f10t">Защита</h3><p data-i18n="f10d">Защитник Windows, настройки безопасности, угон браузера (поисковик, расширения, политики).</p></div>
+    <div><h3 data-i18n="f11t">Обслуживание</h3><p data-i18n="f11d">DISM+SFC, диск, сеть, Центр обновления, кэш значков, Store, автообслуживание по расписанию.</p></div>
+    <div><h3 data-i18n="f12t">Тест ПК</h3><p data-i18n="f12d">Процессор, нагрев, память, диск (SMART), батарея, видео — с оценкой и HTML-отчётом.</p></div>
+  </div>
+  <div class="callout ok rv" style="margin-top:16px"><b data-i18n="port">Портативная версия:</b> <span data-i18n="port.t">«Обслуживание» → «Создать на флешке…» — работает без интернета, журнал и отчёты хранятся рядом в data\.</span></div>
+
+  <div class="sec rv" id="support"><h2>support</h2><span class="rule"></span></div>
+  <div class="support rv">
+    <p><b data-i18n="c.sup.title">Всё делает один человек в свободное время.</b><br><span data-i18n="c.sup.text">Если что-то пригодилось — можно закинуть на кофе.</span></p>
+    <a class="btn pri" href="https://ko-fi.com/dezfix">☕ ko-fi.com/dezfix</a>
+  </div>
+
+  <footer>
+    <span>© 2026 dezfix · PotatoPC</span>
+    <span><a href="/" data-i18n="c.all">← все проекты</a> · <a href="https://github.com/DezFix/PotatoPC">github</a></span>
+  </footer>
+</div>
+</body>
+</html>

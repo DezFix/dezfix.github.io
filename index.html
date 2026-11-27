@@ -3,190 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hanten — читалка манги и ранобэ для Android</title>
-<meta name="description" content="Hanten — бесплатная читалка манги, манхвы и ранобэ для Android. Русские и украинские источники из коробки, офлайн, без аккаунта и рекламы.">
-<meta property="og:title" content="Hanten 3.0">
-<meta property="og:description" content="Манга, манхва и ранобэ в одном приложении. Бесплатно, без рекламы, open source.">
-<meta property="og:image" content="https://dezfix.github.io/icon.png">
-<link rel="icon" type="image/png" href="/icon.png">
+<title>dezfix — open-source проекты</title>
+<meta name="description" content="Open-source софт под Android, Windows и браузер: Hanten, TN, OctopusBridge, DwV, OpenSwitch, AvG, PotatoPC, R.Db.">
+<meta property="og:title" content="dezfix — open-source projects">
+<meta property="og:description" content="Hanten, TN, OctopusBridge, DwV, OpenSwitch, AvG, PotatoPC, R.Db.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/97520208?v=4">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-<script src="/i18n.js"></script>
-<style>
-:root {
-  color-scheme: dark;
-  --bg: #10162a; --surface: #161d36; --card: #1d2642; --line: #2b3558;
-  --accent: #e07a7a; --on-accent: #2a0a0e; --sakura: #e07a7a; --kofi: #ff5e5b;
-  --text: #ede4d3; --muted: #b9b3c6; --radius: 24px;
-}
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.5; }
-body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(640px 420px at 12% -8%, rgba(224,122,122,.14), transparent 60%),
-    radial-gradient(620px 460px at 92% 6%, rgba(185,195,248,.10), transparent 60%);
-}
-h1, h2, h3, .brand { font-family: Unbounded, Manrope, system-ui, sans-serif; }
-a { color: var(--accent); }
-.wrap { max-width: 960px; margin: 0 auto; padding: 28px 16px 64px; position: relative; }
-nav { display: flex; align-items: center; gap: 12px; }
-nav img { width: 44px; height: 44px; border-radius: 14px; }
-.brand { font-size: 18px; font-weight: 700; }
-nav .sp { flex: 1; }
-.round { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px; border-radius: 999px;
-  background: var(--card); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; }
-.round:hover { background: var(--line); }
-.lang { display: inline-flex; background: var(--card); border-radius: 999px; padding: 4px; }
-.lang-btn { background: transparent; border: 0; color: var(--muted); font: 600 13px Manrope, sans-serif; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
-.lang-btn.active { background: var(--accent); color: var(--on-accent); }
-
-.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; padding: 56px 0 24px; }
-.hero h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.02; margin: 0 0 16px; letter-spacing: -1px; }
-.hero h1 span { color: var(--accent); }
-.hero p.tag { color: var(--muted); font-size: 19px; margin: 0 0 22px; max-width: 30em; }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 26px; }
-.chip { font-size: 13px; font-weight: 600; color: var(--text); background: var(--card); padding: 8px 14px; border-radius: 999px; }
-.chip.hot { background: var(--accent); color: var(--on-accent); }
-.btns { display: flex; gap: 10px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px;
-  background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(224,122,122,.35); }
-.btn.ghost { background: var(--card); color: var(--text); }
-.btn.ghost:hover { box-shadow: none; background: var(--line); }
-.btn.kofi { background: var(--kofi); color: #fff; }
-.btn.kofi:hover { box-shadow: 0 12px 30px rgba(255,94,91,.35); }
-.art { position: relative; display: flex; justify-content: center; }
-.art img { width: min(320px, 80%); aspect-ratio: 1; border-radius: 56px; box-shadow: 0 24px 60px rgba(0,0,0,.45); animation: float 6s ease-in-out infinite; }
-@keyframes float { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-12px) rotate(1.5deg); } }
-
-h2.section { font-size: 26px; margin: 56px 0 6px; }
-p.lead { color: var(--muted); margin: 0 0 22px; }
-.group { background: var(--surface); border-radius: var(--radius); padding: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
-.card { background: var(--card); border-radius: 18px; padding: 20px; }
-.card .ic { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(224,122,122,.16); color: var(--accent); font-size: 20px; margin-bottom: 12px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card p { margin: 0; color: var(--muted); font-size: 14px; }
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; background: var(--surface); border-radius: var(--radius); padding: 8px; counter-reset: step; }
-.step { background: var(--card); border-radius: 18px; padding: 20px; }
-.step::before { counter-increment: step; content: counter(step); display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 15px Unbounded, sans-serif; margin-bottom: 12px; }
-.step p { margin: 0; color: var(--muted); font-size: 14px; }
-.donate { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap;
-  background: linear-gradient(135deg, #2a2240, #1d2642); border-radius: var(--radius); padding: 28px; margin-top: 56px; }
-.donate h2 { margin: 0 0 6px; font-size: 22px; }
-.donate p { color: var(--muted); margin: 0; max-width: 34em; }
-.ack { color: var(--muted); font-size: 14px; text-align: center; margin-top: 40px; }
-footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-.petal { position: fixed; top: -4vh; border-radius: 100% 4px 100% 4px; background: rgba(242,227,201,.55); pointer-events: none; z-index: 0;
-  left: var(--x); width: var(--s); height: var(--s); animation: fall var(--t) linear infinite; animation-delay: var(--d); }
-@keyframes fall {
-  0% { transform: translateY(-4vh) rotate(0deg); opacity: 0; }
-  8% { opacity: .85; }
-  100% { transform: translateY(108vh) translateX(6vw) rotate(320deg); opacity: 0; }
-}
-@media (max-width: 720px) {
-  .hero { grid-template-columns: 1fr; padding-top: 32px; text-align: center; }
-  .hero p.tag { margin-left: auto; margin-right: auto; }
-  .chips, .btns { justify-content: center; }
-  .art { order: -1; }
-  .art img { width: 180px; border-radius: 40px; }
-  nav .round { display: none; }
-  .donate { text-align: center; justify-content: center; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .art img, .petal { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+window.T = {
+  uk: {
+    title: "dezfix — open-source проєкти",
+    "h.h1": "Пишу інструменти,<br>якими користуюся сам<span class=\"cur\"></span>",
+    "h.lead": "Open-source софт для Android, Windows і браузера. Без реклами, без телеметрії, без акаунтів — просто працює.",
+    "h.active": "активних",
+    "f.lead": "Читалка манґи, манхви та ранобе для Android. Українські та російські джерела одразу, офлайн, переїзд з Mihon / Tachiyomi / Kotatsu.",
+    "f.apk": "↓ завантажити apk",
+    "p.hint": "фільтр за платформою",
+    "d.hanten": "Манґа, манхва та ранобе в одному застосунку. Офлайн, без реклами.",
+    "d.tn": "Нотатки у вигляді Telegram-чату: теми, хештеги, голосові, задачі за розкладом, віджети.",
+    "d.ob": "Переклад і модинг ігор на Twine / Ren'Py / RPG Maker / Tyrano. AI-переклад, глосарій, save editor.",
+    "d.dwv": "Менеджер завантажень: перехоплення з браузера, докачування, yt-dlp, торенти.",
+    "d.os": "Автоперемикання розкладки EN/RU/UA. Відкрита заміна Punto Switcher.",
+    "d.avg": "Оптимізатор Android в один клік через ADB: профілі, відкат змін.",
+    "d.potato": "Прискорення, очищення, захист і тест Windows для слабких ПК. Усі твіки з відкатом.",
+    "d.rdb": "Homelab-дашборд на новій вкладці: закладки, 13 віджетів, статус серверів. Без Docker.",
+    "p.items": "проєктів",
+    "p.foot": "-- сортування за активністю --"
+  },
+  en: {
+    title: "dezfix — open-source projects",
+    "h.h1": "I build tools<br>I actually use myself<span class=\"cur\"></span>",
+    "h.lead": "Open-source software for Android, Windows and the browser. No ads, no telemetry, no accounts — it just works.",
+    "h.active": "active",
+    "f.lead": "Manga, manhwa and light novel reader for Android. Russian and Ukrainian sources out of the box, offline, migrate from Mihon / Tachiyomi / Kotatsu.",
+    "f.apk": "↓ download apk",
+    "p.hint": "filter by platform",
+    "d.hanten": "Manga, manhwa and light novels in one app. Offline, no ads.",
+    "d.tn": "Notes that feel like a Telegram chat: topics, hashtags, voice notes, scheduled tasks, widgets.",
+    "d.ob": "Translate and mod Twine / Ren'Py / RPG Maker / Tyrano games. AI translation, glossary, save editor.",
+    "d.dwv": "Download manager: browser interception, resume, yt-dlp video, torrents.",
+    "d.os": "Automatic EN/RU/UA keyboard layout switcher. An open Punto Switcher alternative.",
+    "d.avg": "One-click Android optimizer over ADB: profiles, full rollback.",
+    "d.potato": "Speed up, clean, protect and test Windows on low-end PCs. Every tweak can be undone.",
+    "d.rdb": "Homelab dashboard on your new tab: bookmarks, 13 widgets, server status. No Docker.",
+    "p.items": "projects",
+    "p.foot": "-- sorted by activity --"
+  }
+};
+</script>
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
-<i class="petal" style="--x:6%;  --s:11px; --t:13s; --d:0s"></i>
-<i class="petal" style="--x:22%; --s:8px;  --t:11s; --d:2s"></i>
-<i class="petal" style="--x:41%; --s:12px; --t:15s; --d:5s"></i>
-<i class="petal" style="--x:63%; --s:9px;  --t:12s; --d:1s"></i>
-<i class="petal" style="--x:79%; --s:12px; --t:14s; --d:4s"></i>
-<i class="petal" style="--x:93%; --s:9px;  --t:12s; --d:7s"></i>
 <div class="wrap">
-  <nav class="reveal">
-    <img src="/icon.png" alt="Hanten">
-    <span class="brand">Hanten</span>
+  <nav>
+    <a class="logo" href="/">dezfix</a>
     <span class="sp"></span>
-    <a class="round" href="https://github.com/DezFix/Hanten">GitHub</a>
-    <span class="lang">
-      <button class="lang-btn" data-lang="ru" onclick="HantenI18n.set('ru')">RU</button>
-      <button class="lang-btn" data-lang="uk" onclick="HantenI18n.set('uk')">UA</button>
-      <button class="lang-btn" data-lang="en" onclick="HantenI18n.set('en')">EN</button>
+    <span class="links">
+      <a href="#projects" data-i18n="c.projects">./проекты</a>
+      <a href="#support" data-i18n="c.support">./поддержать</a>
+      <a href="https://github.com/DezFix">github ↗</a>
     </span>
+    <span class="lang"><button data-lang="ru">ru</button><button data-lang="uk">ua</button><button data-lang="en">en</button></span>
   </nav>
 
   <section class="hero">
-    <div class="reveal">
-      <h1>Hanten <span>3.0</span></h1>
-      <p class="tag" data-i18n="hero.tag">Манга, манхва и ранобэ в одном приложении. Русские и украинские источники из коробки.</p>
-      <div class="chips">
-        <span class="chip hot" data-i18n="badge.new">Новый интерфейс</span>
-        <span class="chip" data-i18n="badge.sources">130+ источников</span>
-        <span class="chip" data-i18n="badge.noads">без рекламы</span>
-        <span class="chip" data-i18n="badge.oss">open source</span>
-      </div>
-      <div class="btns">
-        <a class="btn" href="https://github.com/DezFix/Hanten/releases/latest" data-i18n="btn.dl">Скачать APK</a>
-        <a class="btn ghost" href="https://github.com/DezFix/Hanten/releases/latest" data-i18n="btn.whatsnew">Что нового</a>
-      </div>
-    </div>
-    <div class="art reveal"><img src="/icon.png" alt="Hanten"></div>
+    <div class="prompt"><b>dezfix@github</b>:<span class="c-info">~</span>$ whoami</div>
+    <h1 data-i18n-html="h.h1">Пишу инструменты,<br>которыми пользуюсь сам<span class="cur"></span></h1>
+    <p class="lead" data-i18n="h.lead">Open-source софт под Android, Windows и браузер. Без рекламы, без телеметрии, без аккаунтов — просто работает.</p>
+    <dl class="kv">
+      <dt>projects</dt><dd><span class="c-acc">8</span> <span data-i18n="h.active">активных</span></dd>
+      <dt>platforms</dt><dd>android · windows · browser</dd>
+      <dt>stack</dt><dd>rust · kotlin · flutter · python · powershell · js</dd>
+      <dt>license</dt><dd>GPL-3.0</dd>
+    </dl>
   </section>
 
-  <h2 class="section reveal" data-i18n="feat.title">Что умеет</h2>
-  <p class="lead reveal" data-i18n="feat.lead">Всё, что нужно для чтения, — без аккаунта и подписок.</p>
-  <div class="group">
-    <div class="card reveal"><div class="ic">☀</div><h3 data-i18n="f1t">«Сегодня»</h3><p data-i18n="f1d"></p></div>
-    <div class="card reveal"><div class="ic">▤</div><h3 data-i18n="f2t">Библиотека с папками</h3><p data-i18n="f2d"></p></div>
-    <div class="card reveal"><div class="ic">◷</div><h3 data-i18n="f3t">Скоро выйдет</h3><p data-i18n="f3d"></p></div>
-    <div class="card reveal"><div class="ic">✦</div><h3 data-i18n="f4t">Профиль и достижения</h3><p data-i18n="f4d"></p></div>
-    <div class="card reveal"><div class="ic">♪</div><h3 data-i18n="f5t">Ранобэ и озвучка</h3><p data-i18n="f5d"></p></div>
-    <div class="card reveal"><div class="ic">⇄</div><h3 data-i18n="f6t">Переезд без потерь</h3><p data-i18n="f6d"></p></div>
-  </div>
-
-  <h2 class="section reveal" data-i18n="start.title">Как начать</h2>
-  <p class="lead reveal" data-i18n="start.lead">Три шага — и можно читать.</p>
-  <div class="steps">
-    <div class="step reveal"><p><span data-i18n="start.1a">Скачайте APK из</span> <a href="https://github.com/DezFix/Hanten/releases/latest" data-i18n="start.1b">релизов</a> <span data-i18n="start.1c">и разрешите установку из неизвестных источников.</span></p></div>
-    <div class="step reveal"><p data-i18n="start.2">Первый запуск спросит, что вы читаете, и включит подходящие источники.</p></div>
-    <div class="step reveal"><p data-i18n="start.3">Есть бэкап Mihon, Tachiyomi или Kotatsu? Восстановите его — библиотека и история переедут.</p></div>
-  </div>
-
-  <div class="donate reveal">
-    <div>
-      <h2 data-i18n="donate.title">Поддержать проект</h2>
-      <p data-i18n="donate.text"></p>
+  <div class="sec rv"><h2>featured</h2><span class="rule"></span><span>~/hanten</span></div>
+  <div class="win feat rv">
+    <div class="bar"><i></i><i></i><i></i><span>hanten — android</span></div>
+    <div class="body">
+      <img src="/icon.png" alt="Hanten">
+      <div>
+        <h3>Hanten <span class="badge" data-rel="DezFix/Hanten">v3.0.2</span></h3>
+        <p data-i18n="f.lead">Читалка манги, манхвы и ранобэ для Android. Русские и украинские источники из коробки, офлайн, переезд с Mihon / Tachiyomi / Kotatsu.</p>
+        <div class="flags"><span>130+ sources</span><span>offline</span><span>no-ads</span><span>no-account</span></div>
+      </div>
+      <div class="acts">
+        <a class="btn pri" href="https://github.com/DezFix/Hanten/releases/latest" data-i18n="f.apk">↓ скачать apk</a>
+        <a class="btn" href="/hanten/">cd /hanten →</a>
+      </div>
     </div>
-    <a class="btn kofi" href="https://ko-fi.com/dezfix" data-i18n="donate.btn">Поддержать на Ko-fi</a>
   </div>
 
-  <p class="ack reveal"><span data-i18n="ack"></span><br><span data-i18n="sources"></span> <a href="https://github.com/DezFix/Hanten" data-i18n="app">приложение</a> · <a href="https://github.com/DezFix/hanten-parsers" data-i18n="parsers">парсеры</a></p>
-  <footer>GPL-3.0 · <a href="https://github.com/DezFix/Hanten">GitHub</a></footer>
+  <div class="sec rv" id="projects"><h2>projects</h2><span class="rule"></span><span><span id="count">8</span> <span data-i18n="p.items">проектов</span></span></div>
+  <div class="filters">
+    <span class="cmd"><b>$</b> ls</span>
+    <button class="on" data-f="all">--all</button>
+    <button data-f="android">--android</button>
+    <button data-f="windows">--windows</button>
+    <button data-f="browser">--browser</button>
+  </div>
+
+  <div class="list">
+    <div class="row" data-p="android">
+      <span class="idx">01</span>
+      <span class="name"><a href="/hanten/">Hanten</a></span>
+      <span class="desc"><span class="plat">android</span><span data-i18n="d.hanten">Манга, манхва и ранобэ в одном приложении. Офлайн, без рекламы.</span></span>
+      <span class="lng" style="--lc:#A97BFF">kotlin</span>
+      <span class="ver" data-rel="DezFix/Hanten">v3.0.2</span><span class="arrow">→</span>
+    </div>
+    <div class="row" data-p="android">
+      <span class="idx">02</span>
+      <span class="name"><a href="/tn/">TN</a></span>
+      <span class="desc"><span class="plat">android</span><span data-i18n="d.tn">Заметки в виде Telegram-чата: темы, хэштеги, голосовые, задачи по расписанию, виджеты.</span></span>
+      <span class="lng" style="--lc:#00B4AB">flutter</span>
+      <span class="ver" data-rel="DezFix/TN">v1.31.0</span><span class="arrow">→</span>
+    </div>
+    <div class="row" data-p="windows">
+      <span class="idx">03</span>
+      <span class="name"><a href="/octopusbridge/">OctopusBridge</a></span>
+      <span class="desc"><span class="plat">windows</span><span data-i18n="d.ob">Перевод и моддинг игр на Twine / Ren'Py / RPG Maker / Tyrano. AI-перевод, глоссарий, save editor.</span></span>
+      <span class="lng" style="--lc:#3572A5">python</span>
+      <span class="ver" data-rel="DezFix/OctopusBridge">7.36</span><span class="arrow">→</span>
+    </div>
+    <div class="row" data-p="windows browser">
+      <span class="idx">04</span>
+      <span class="name"><a href="/dwv/">DwV</a></span>
+      <span class="desc"><span class="plat">windows <em>+</em> browser ext</span><span data-i18n="d.dwv">Менеджер загрузок: перехват из браузера, докачка, видео через yt-dlp, торренты.</span></span>
+      <span class="lng" style="--lc:#dea584">rust</span>
+      <span class="ver" data-rel="DezFix/DwV">v0.3.0</span><span class="arrow">→</span>
+    </div>
+    <div class="row" data-p="windows">
+      <span class="idx">05</span>
+      <span class="name"><a href="/openswitch/">OpenSwitch</a></span>
+      <span class="desc"><span class="plat">windows</span><span data-i18n="d.os">Автопереключение раскладки EN/RU/UA. Открытая замена Punto Switcher.</span></span>
+      <span class="lng" style="--lc:#dea584">rust</span>
+      <span class="ver" data-rel="DezFix/OpenSwitch">v0.9.0</span><span class="arrow">→</span>
+    </div>
+    <div class="row" data-p="windows android">
+      <span class="idx">06</span>
+      <span class="name"><a href="/avg/">AvG</a></span>
+      <span class="desc"><span class="plat">windows <em>→</em> android</span><span data-i18n="d.avg">Оптимизатор Android в один клик через ADB: профили, откат изменений.</span></span>
+      <span class="lng" style="--lc:#dea584">rust/tauri</span>
+      <span class="ver" data-rel="DezFix/AvG">v0.1.3</span><span class="arrow">→</span>
+    </div>
+    <div class="row" data-p="windows">
+      <span class="idx">07</span>
+      <span class="name"><a href="/potatopc/">PotatoPC</a></span>
+      <span class="desc"><span class="plat">windows 10/11</span><span data-i18n="d.potato">Ускорение, очистка, защита и тест Windows для слабых ПК. Все твики с откатом.</span></span>
+      <span class="lng" style="--lc:#5391FE">powershell</span>
+      <span class="ver na">v7</span><span class="arrow">→</span>
+    </div>
+    <div class="row" data-p="browser">
+      <span class="idx">08</span>
+      <span class="name"><a href="/rdb/">R.Db</a></span>
+      <span class="desc"><span class="plat">browser ext</span><span data-i18n="d.rdb">Homelab-дашборд на новой вкладке: закладки, 13 виджетов, статус серверов. Без Docker.</span></span>
+      <span class="lng" style="--lc:#f1e05a">javascript</span>
+      <span class="ver na">2.x</span><span class="arrow">→</span>
+    </div>
+  </div>
+  <div class="list-foot" data-i18n="p.foot">-- сортировка по активности --</div>
+
+  <div class="sec rv" id="support"><h2>support</h2><span class="rule"></span></div>
+  <div class="support rv">
+    <p><b data-i18n="c.sup.title">Всё делает один человек в свободное время.</b><br><span data-i18n="c.sup.text">Если что-то пригодилось — можно закинуть на кофе.</span></p>
+    <a class="btn pri" href="https://ko-fi.com/dezfix">☕ ko-fi.com/dezfix</a>
+  </div>
+
+  <footer>
+    <span>© 2026 dezfix · <span data-i18n="c.foot">open source · без рекламы · без телеметрии</span></span>
+    <span><a href="https://github.com/DezFix">github</a> · <a href="https://ko-fi.com/dezfix">ko-fi</a></span>
+  </footer>
 </div>
-<script>
-(function () {
-  var els = document.querySelectorAll(".reveal");
-  function showAll() { els.forEach(function (el) { el.classList.add("visible"); }); }
-  if (!("IntersectionObserver" in window)) { showAll(); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  els.forEach(function (el, i) {
-    el.style.transitionDelay = Math.min(i * 50, 300) + "ms";
-    io.observe(el);
-  });
-})();
-</script>
 </body>
 </html>

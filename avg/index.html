@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvG — оптимизатор Android в один клик</title>
+<meta name="description" content="AvG — оптимизатор Android с компьютера через ADB: профили, понятный план изменений и полный откат. Без root, open source.">
+<meta property="og:title" content="AvG — one-click Android optimizer">
+<meta property="og:image" content="https://raw.githubusercontent.com/DezFix/AvG/HEAD/docs/screenshots/main.png">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+window.T = {
+  uk: {
+    title: "AvG — оптимізатор Android в один клік",
+    tag: "Оптимізатор Android в один клік.",
+    lead: "Підключіть телефон по USB — AvG просканує його, підбере безпечні покращення під конкретну модель і застосує їх через ADB. Будь-яку зміну можна скасувати.",
+    exe: "↓ завантажити",
+    f1t: "Сканування", f1d: "Модель, прошивка (MIUI / HyperOS / One UI / ColorOS), пам'ять, батарея, усі пакети.",
+    f2t: "Профілі", f2d: "«Слабкий телефон», «Батарея», «Приватність» (трекери через Private DNS) і «Свій набір».",
+    f3t: "Зрозумілий план", f3d: "Перед застосуванням видно кожну зміну: що робить, ризик, які команди виконаються.",
+    f4t: "Відкат", f4d: "Скасувати одну зміну, весь запуск або взагалі все, що AvG робив на цьому телефоні.",
+    f5t: "Ручний режим", f5d: "Застосунки з пошуком: вимкнути, видалити, відновити, зберегти APK, оцінка «чи можна видаляти».",
+    f6t: "Мультиінсталятор", f6d: "Тека з APK, .apks, .xapk, .apkm — покаже, що оновиться, і встановить по черзі.",
+    f7t: "Консоль ADB", f7d: "Для своїх команд, прямо в програмі.",
+    f8t: "Твіки у TOML", f8d: "Набір оптимізацій описано простими файлами — доповнювати можна без Rust.",
+    f9t: "adb не потрібен", f9d: "Знайде adb сам (SDK, Scoop, WinGet, емулятори) або завантажить Platform-Tools з dl.google.com.",
+    s1: "<b>Завантажте AvG</b> з <a href=\"https://github.com/DezFix/AvG/releases/latest\">релізів</a> і запустіть.",
+    s2: "<b>Увімкніть налагодження по USB:</b> Про телефон → 7 разів «Номер збірки» → Для розробників → Налагодження по USB.",
+    s3: "<b>Підключіть кабель</b> і дозвольте налагодження у вікні на телефоні.",
+    s4: "<b>Оберіть профіль</b> і натисніть «Оптимізувати».",
+    safe: "Безпека:", "safe.t": "застосунки видаляються як pm uninstall -k --user 0 — APK лишається в системі, його можна повернути з «Історії», а скидання до заводських поверне все. Системно важливі пакети захищені."
+  },
+  en: {
+    title: "AvG — one-click Android optimizer",
+    tag: "One-click Android optimizer.",
+    lead: "Plug your phone in over USB — AvG scans it, picks safe improvements for that exact model and applies them over ADB. Every change can be undone.",
+    exe: "↓ download",
+    f1t: "Scan", f1d: "Model, firmware (MIUI / HyperOS / One UI / ColorOS), storage, battery, every package.",
+    f2t: "Profiles", f2d: "Weak phone, Battery, Privacy (trackers blocked via Private DNS) and Custom.",
+    f3t: "A clear plan", f3d: "See every change before applying: what it does, risk level, which commands will run.",
+    f4t: "Rollback", f4d: "Undo one change, a whole run, or everything AvG ever did on this phone.",
+    f5t: "Manual mode", f5d: "Apps with search: disable, uninstall, restore, save APK, a “safe to remove?” rating.",
+    f6t: "Multi-installer", f6d: "A folder of APK, .apks, .xapk, .apkm — shows what will update and installs one by one.",
+    f7t: "ADB console", f7d: "For your own commands, right inside the app.",
+    f8t: "Tweaks in TOML", f8d: "Optimizations are described in plain files — extend them without knowing Rust.",
+    f9t: "No adb setup", f9d: "Finds adb itself (SDK, Scoop, WinGet, emulators) or downloads Platform-Tools from dl.google.com.",
+    s1: "<b>Download AvG</b> from <a href=\"https://github.com/DezFix/AvG/releases/latest\">releases</a> and run it.",
+    s2: "<b>Enable USB debugging:</b> About phone → tap Build number 7 times → Developer options → USB debugging.",
+    s3: "<b>Plug in the cable</b> and allow debugging in the prompt on the phone.",
+    s4: "<b>Pick a profile</b> and press Optimize.",
+    safe: "Safety:", "safe.t": "apps are removed with pm uninstall -k --user 0 — the APK stays in the system, you can bring it back from History, and a factory reset restores everything. System-critical packages are protected."
+  }
+};
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/">dezfix <span>/ avg</span></a>
+    <span class="sp"></span>
+    <span class="links"><a href="/" data-i18n="c.all">← все проекты</a><a href="https://github.com/DezFix/AvG">github ↗</a></span>
+    <span class="lang"><button data-lang="ru">ru</button><button data-lang="uk">ua</button><button data-lang="en">en</button></span>
+  </nav>
+
+  <section class="phero">
+    <div class="prompt"><b>dezfix@github</b>:<span class="c-info">~/projects/avg</span>$ cat README.md</div>
+    <div class="id">
+      <img src="https://raw.githubusercontent.com/DezFix/AvG/HEAD/src-tauri/icons/128x128.png" alt="AvG">
+      <div><h1>AvG <span class="badge" data-rel="DezFix/AvG">v0.1.3</span></h1><span class="c-mut">windows → android · rust + tauri · GPL-3.0</span></div>
+    </div>
+    <p class="tagline" data-i18n="tag">Оптимизатор Android в один клик.</p>
+    <p class="lead" data-i18n="lead">Подключите телефон по USB — AvG просканирует его, подберёт безопасные улучшения под конкретную модель и применит их через ADB. Любое изменение можно отменить.</p>
+    <div class="flags"><span>no-root</span><span>adb</span><span>rollback</span><span>nothing-installed-on-phone</span></div>
+    <div class="acts">
+      <a class="btn pri" href="https://github.com/DezFix/AvG/releases/latest" data-i18n="exe">↓ скачать</a>
+      <a class="btn" href="https://github.com/DezFix/AvG">github</a>
+    </div>
+  </section>
+
+  <div class="sec rv"><h2 data-i18n="c.shots">скриншоты</h2><span class="rule"></span><span class="shots-hint" data-i18n="c.hint">← листайте, клик — увеличить →</span></div>
+  <div class="shots wide rv">
+    <img src="https://raw.githubusercontent.com/DezFix/AvG/HEAD/docs/screenshots/main.png" alt="Main">
+    <img src="https://raw.githubusercontent.com/DezFix/AvG/HEAD/docs/screenshots/apply.png" alt="Plan">
+    <img src="https://raw.githubusercontent.com/DezFix/AvG/HEAD/docs/screenshots/history.png" alt="History">
+    <img src="https://raw.githubusercontent.com/DezFix/AvG/HEAD/docs/screenshots/apps.png" alt="Apps">
+  </div>
+
+  <div class="sec rv"><h2 data-i18n="c.feat">возможности</h2><span class="rule"></span></div>
+  <div class="feats rv">
+    <div><h3 data-i18n="f1t">Сканирование</h3><p data-i18n="f1d">Модель, прошивка (MIUI / HyperOS / One UI / ColorOS), память, батарея, все пакеты.</p></div>
+    <div><h3 data-i18n="f2t">Профили</h3><p data-i18n="f2d">«Слабый телефон», «Батарея», «Приватность» (трекеры через Private DNS) и «Свой набор».</p></div>
+    <div><h3 data-i18n="f3t">Понятный план</h3><p data-i18n="f3d">Перед применением видно каждое изменение: что делает, риск, какие команды выполнятся.</p></div>
+    <div><h3 data-i18n="f4t">Откат</h3><p data-i18n="f4d">Отменить одно изменение, весь запуск или вообще всё, что AvG делал на этом телефоне.</p></div>
+    <div><h3 data-i18n="f5t">Ручной режим</h3><p data-i18n="f5d">Приложения с поиском: отключить, удалить, восстановить, сохранить APK, оценка «можно ли удалять».</p></div>
+    <div><h3 data-i18n="f6t">Мультиустановщик</h3><p data-i18n="f6d">Папка с APK, .apks, .xapk, .apkm — покажет, что обновится, и установит по очереди.</p></div>
+    <div><h3 data-i18n="f7t">Консоль ADB</h3><p data-i18n="f7d">Для своих команд, прямо в программе.</p></div>
+    <div><h3 data-i18n="f8t">Твики в TOML</h3><p data-i18n="f8d">Набор оптимизаций описан простыми файлами — дополнять можно без Rust.</p></div>
+    <div><h3 data-i18n="f9t">adb не нужен</h3><p data-i18n="f9d">Найдёт adb сам (SDK, Scoop, WinGet, эмуляторы) или скачает Platform-Tools с dl.google.com.</p></div>
+  </div>
+
+  <div class="sec rv"><h2 data-i18n="c.install">установка</h2><span class="rule"></span></div>
+  <ol class="steps rv">
+    <li><span data-i18n-html="s1"><b>Скачайте AvG</b> из <a href="https://github.com/DezFix/AvG/releases/latest">релизов</a> и запустите.</span></li>
+    <li><span data-i18n-html="s2"><b>Включите отладку по USB:</b> О телефоне → 7 раз «Номер сборки» → Для разработчиков → Отладка по USB.</span></li>
+    <li><span data-i18n-html="s3"><b>Подключите кабель</b> и разрешите отладку во всплывающем окне на телефоне.</span></li>
+    <li><span data-i18n-html="s4"><b>Выберите профиль</b> и нажмите «Оптимизировать».</span></li>
+  </ol>
+  <div class="callout ok rv" style="margin-top:16px"><b data-i18n="safe">Безопасность:</b> <span data-i18n="safe.t">приложения удаляются как pm uninstall -k --user 0 — APK остаётся в системе, его можно вернуть из «Истории», а сброс к заводским вернёт всё. Системно важные пакеты защищены.</span></div>
+
+  <div class="sec rv" id="support"><h2>support</h2><span class="rule"></span></div>
+  <div class="support rv">
+    <p><b data-i18n="c.sup.title">Всё делает один человек в свободное время.</b><br><span data-i18n="c.sup.text">Если что-то пригодилось — можно закинуть на кофе.</span></p>
+    <a class="btn pri" href="https://ko-fi.com/dezfix">☕ ko-fi.com/dezfix</a>
+  </div>
+
+  <footer>
+    <span>© 2026 dezfix · AvG · GPL-3.0</span>
+    <span><a href="/" data-i18n="c.all">← все проекты</a> · <a href="https://github.com/DezFix/AvG">github</a></span>
+  </footer>
+</div>
+</body>
+</html>
