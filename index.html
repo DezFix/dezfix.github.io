@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dezfix — open-source проекты</title>
-<meta name="description" content="Open-source софт под Android, Windows и браузер: Hanten, TN, OctopusBridge, DwV, OpenSwitch, AvG, PotatoPC, R.Db.">
+<meta name="description" content="Open-source софт под Android, Windows и браузер: Hanten, TN, OctopusBridge, DwV, OpenSwitch, AvG, PotatoPC, R.Db, Glyph.">
 <meta property="og:title" content="dezfix — open-source projects">
-<meta property="og:description" content="Hanten, TN, OctopusBridge, DwV, OpenSwitch, AvG, PotatoPC, R.Db.">
+<meta property="og:description" content="Hanten, TN, OctopusBridge, DwV, OpenSwitch, AvG, PotatoPC, R.Db, Glyph.">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/97520208?v=4">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -33,6 +33,7 @@ window.T = {
     "d.os": "Автоперемикання розкладки EN/RU/UA. Відкрита заміна Punto Switcher.",
     "d.avg": "Оптимізатор Android в один клік через ADB: профілі, відкат змін.",
     "d.potato": "Прискорення, очищення, захист і тест Windows для слабких ПК. Усі твіки з відкатом.",
+    "d.glyph": "Офлайн-інструменти для PDF: розпізнавання сканів і фото (RU/UK/EN) та конвертація у Word зі збереженням верстки.",
     "d.rdb": "Homelab-дашборд на новій вкладці: закладки, 13 віджетів, статус серверів. Без Docker.",
     "p.items": "проєктів",
     "p.foot": "-- сортування за активністю --"
@@ -54,6 +55,7 @@ window.T = {
     "d.os": "Automatic EN/RU/UA keyboard layout switcher. An open Punto Switcher alternative.",
     "d.avg": "One-click Android optimizer over ADB: profiles, full rollback.",
     "d.potato": "Speed up, clean, protect and test Windows on low-end PCs. Every tweak can be undone.",
+    "d.glyph": "Offline PDF tools: OCR for scans and photos (RU/UK/EN) and conversion to Word that keeps the layout.",
     "d.rdb": "Homelab dashboard on your new tab: bookmarks, 13 widgets, server status. No Docker.",
     "p.items": "projects",
     "p.foot": "-- sorted by activity --"
@@ -80,7 +82,7 @@ window.T = {
     <h1 data-i18n-html="h.h1">Пишу инструменты,<br>которыми пользуюсь сам<span class="cur"></span></h1>
     <p class="lead" data-i18n="h.lead">Open-source софт под Android, Windows и браузер. Без рекламы, без телеметрии, без аккаунтов — просто работает.</p>
     <dl class="kv">
-      <dt>projects</dt><dd><span class="c-acc">8</span> <span data-i18n="h.active">активных</span></dd>
+      <dt>projects</dt><dd><span class="c-acc">9</span> <span data-i18n="h.active">активных</span></dd>
       <dt>platforms</dt><dd>android · windows · browser</dd>
       <dt>stack</dt><dd>rust · kotlin · flutter · python · powershell · js</dd>
       <dt>license</dt><dd>GPL-3.0</dd>
@@ -119,7 +121,7 @@ window.T = {
     </div>
   </div>
 
-  <div class="sec rv" id="projects"><h2>projects</h2><span class="rule"></span><span><span id="count">8</span> <span data-i18n="p.items">проектов</span></span></div>
+  <div class="sec rv" id="projects"><h2>projects</h2><span class="rule"></span><span><span id="count">9</span> <span data-i18n="p.items">проектов</span></span></div>
   <div class="filters">
     <span class="cmd"><b>$</b> ls</span>
     <button class="on" data-f="all">--all</button>
@@ -129,57 +131,64 @@ window.T = {
   </div>
 
   <div class="list">
-    <div class="row" data-p="android">
+    <div class="row" data-p="windows">
       <span class="idx">01</span>
+      <span class="name"><a href="/glyph/">Glyph</a></span>
+      <span class="desc"><span class="plat">windows</span><span data-i18n="d.glyph">Офлайн-инструменты для PDF: распознавание сканов и фото (RU/UK/EN) и конвертация в Word с сохранением вёрстки.</span></span>
+      <span class="lng" style="--lc:#dea584">rust</span>
+      <span class="ver na" data-rel="DezFix/glyph">mvp</span><span class="arrow">→</span>
+    </div>
+    <div class="row" data-p="android">
+      <span class="idx">02</span>
       <span class="name"><a href="/hanten/">Hanten</a></span>
       <span class="desc"><span class="plat">android</span><span data-i18n="d.hanten">Манга, манхва и ранобэ в одном приложении. Офлайн, без рекламы.</span></span>
       <span class="lng" style="--lc:#A97BFF">kotlin</span>
       <span class="ver" data-rel="DezFix/Hanten">v3.0.2</span><span class="arrow">→</span>
     </div>
     <div class="row" data-p="android">
-      <span class="idx">02</span>
+      <span class="idx">03</span>
       <span class="name"><a href="/tn/">TN</a></span>
       <span class="desc"><span class="plat">android</span><span data-i18n="d.tn">Заметки в виде Telegram-чата: темы, хэштеги, голосовые, задачи по расписанию, виджеты.</span></span>
       <span class="lng" style="--lc:#00B4AB">flutter</span>
       <span class="ver" data-rel="DezFix/TN">v1.31.0</span><span class="arrow">→</span>
     </div>
     <div class="row" data-p="windows">
-      <span class="idx">03</span>
+      <span class="idx">04</span>
       <span class="name"><a href="/octopusbridge/">OctopusBridge</a></span>
       <span class="desc"><span class="plat">windows</span><span data-i18n="d.ob">Перевод и моддинг игр на Twine / Ren'Py / RPG Maker / Tyrano. AI-перевод, глоссарий, save editor.</span></span>
       <span class="lng" style="--lc:#3572A5">python</span>
       <span class="ver" data-rel="DezFix/OctopusBridge">7.36</span><span class="arrow">→</span>
     </div>
     <div class="row" data-p="windows browser">
-      <span class="idx">04</span>
+      <span class="idx">05</span>
       <span class="name"><a href="/dwv/">DwV</a></span>
       <span class="desc"><span class="plat">windows <em>+</em> browser ext</span><span data-i18n="d.dwv">Менеджер загрузок: перехват из браузера, докачка, видео через yt-dlp, торренты.</span></span>
       <span class="lng" style="--lc:#dea584">rust</span>
       <span class="ver" data-rel="DezFix/DwV">v0.3.0</span><span class="arrow">→</span>
     </div>
     <div class="row" data-p="windows">
-      <span class="idx">05</span>
+      <span class="idx">06</span>
       <span class="name"><a href="/openswitch/">OpenSwitch</a></span>
       <span class="desc"><span class="plat">windows</span><span data-i18n="d.os">Автопереключение раскладки EN/RU/UA. Открытая замена Punto Switcher.</span></span>
       <span class="lng" style="--lc:#dea584">rust</span>
       <span class="ver" data-rel="DezFix/OpenSwitch">v0.9.0</span><span class="arrow">→</span>
     </div>
     <div class="row" data-p="windows android">
-      <span class="idx">06</span>
+      <span class="idx">07</span>
       <span class="name"><a href="/avg/">AvG</a></span>
       <span class="desc"><span class="plat">windows <em>→</em> android</span><span data-i18n="d.avg">Оптимизатор Android в один клик через ADB: профили, откат изменений.</span></span>
       <span class="lng" style="--lc:#dea584">rust/tauri</span>
       <span class="ver" data-rel="DezFix/AvG">v0.1.3</span><span class="arrow">→</span>
     </div>
     <div class="row" data-p="windows">
-      <span class="idx">07</span>
+      <span class="idx">08</span>
       <span class="name"><a href="/potatopc/">PotatoPC</a></span>
       <span class="desc"><span class="plat">windows 10/11</span><span data-i18n="d.potato">Ускорение, очистка, защита и тест Windows для слабых ПК. Все твики с откатом.</span></span>
       <span class="lng" style="--lc:#5391FE">powershell</span>
       <span class="ver na">v7</span><span class="arrow">→</span>
     </div>
     <div class="row" data-p="browser">
-      <span class="idx">08</span>
+      <span class="idx">09</span>
       <span class="name"><a href="/rdb/">R.Db</a></span>
       <span class="desc"><span class="plat">browser ext</span><span data-i18n="d.rdb">Homelab-дашборд на новой вкладке: закладки, 13 виджетов, статус серверов. Без Docker.</span></span>
       <span class="lng" style="--lc:#f1e05a">javascript</span>
