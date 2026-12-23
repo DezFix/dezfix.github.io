@@ -96,7 +96,10 @@ nav .links a:hover { color: var(--acc); }
 .feat .flags { margin: 0; }
 .feat .acts { flex-direction: column; }
 
+.featured { display: grid; gap: 12px; }
+
 /* filters + list */
+.filters .opts { display: contents; }
 .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; font-size: 13px; align-items: center; }
 .filters .cmd { color: var(--muted); margin-right: 6px; }
 .filters .cmd b { color: var(--acc); font-weight: 500; }
@@ -173,6 +176,29 @@ nav .links a:hover { color: var(--acc); }
 .bullets li { padding: 5px 0 5px 20px; position: relative; color: var(--muted); font-size: 13px; }
 .bullets li::before { content: ">"; position: absolute; left: 0; color: var(--acc); }
 .bullets li b { color: var(--text); font-weight: 500; }
+
+/* README and release notes from GitHub */
+[hidden] { display: none !important; }
+.md { color: var(--muted); overflow-wrap: anywhere; }
+.md h1, .md h2, .md h3, .md h4 { color: var(--text); line-height: 1.3; margin: 32px 0 10px; }
+.md h1 { font-size: 24px; } .md h2 { font-size: 19px; } .md h3 { font-size: 16px; } .md h4 { font-size: 14px; }
+.md > :first-child, .md > :first-child > h1 { margin-top: 0; }
+.md a { color: var(--acc); }
+.md b, .md strong { color: var(--text); font-weight: 500; }
+.md img, .md video { max-width: 100%; height: auto; }
+.md ul, .md ol { padding-left: 24px; }
+.md li::marker { color: var(--acc); }
+.md pre { background: #07080a; border: 1px solid var(--line2); padding: 14px 16px; overflow-x: auto; color: var(--text); font: inherit; font-size: 13px; }
+.md pre code { background: none; border: 0; padding: 0; color: inherit; }
+.md blockquote { margin: 0 0 16px; padding: 2px 16px; border-left: 3px solid var(--line2); }
+.md table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+.md th, .md td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+.md th { color: var(--text); font-weight: 500; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.notes { margin-top: 14px; }
+.notes summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.notes summary:hover { color: var(--acc); }
+.notes .md { padding: 14px 0 0 16px; }
 
 /* support + footer */
 .support { border: 1px dashed var(--line2); padding: 22px; display: flex; gap: 20px; justify-content: space-between; align-items: center; flex-wrap: wrap; }

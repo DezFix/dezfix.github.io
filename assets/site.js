@@ -1,4 +1,4 @@
-/* dezfix.github.io — shared script: i18n (ru/uk/en), live release tags, filters, gallery, copy buttons.
+/* dezfix.github.io — shared script: i18n (ru/uk/en), live release tags, gallery, copy buttons.
  *
  * i18n: page text is written in Russian right in the HTML. Elements with data-i18n="key" (text) or
  * data-i18n-html="key" (markup) are translated from window.T = { uk: {...}, en: {...} } set by the page,
@@ -15,7 +15,9 @@
       "c.foot": "open source · без реклами · без телеметрії",
       "c.dl": "↓ завантажити", "c.src": "вихідний код", "c.rel": "усі релізи", "c.issues": "повідомити про баг",
       "c.shots": "скриншоти", "c.feat": "можливості", "c.install": "встановлення", "c.hint": "← гортайте, клік — збільшити →",
-      "c.other": "інші проєкти", "c.copy": "копіювати", "c.copied": "скопійовано"
+      "c.other": "інші проєкти", "c.copy": "копіювати", "c.copied": "скопійовано",
+      "c.files": "файли", "c.new": "що нового", "c.upd": "оновлено", "c.nopro": "Такого проєкту на сайті немає.",
+      "c.noreadme": "README у репозиторії немає.", "c.ghdown": "GitHub зараз не відповідає. Відкрийте репозиторій за посиланням вище."
     },
     en: {
       "c.projects": "./projects", "c.support": "./support", "c.all": "← all projects",
@@ -24,9 +26,13 @@
       "c.foot": "open source · no ads · no telemetry",
       "c.dl": "↓ download", "c.src": "source code", "c.rel": "all releases", "c.issues": "report a bug",
       "c.shots": "screenshots", "c.feat": "features", "c.install": "install", "c.hint": "← scroll, click to zoom →",
-      "c.other": "other projects", "c.copy": "copy", "c.copied": "copied"
+      "c.other": "other projects", "c.copy": "copy", "c.copied": "copied",
+      "c.files": "files", "c.new": "what's new", "c.upd": "updated", "c.nopro": "There is no such project on this site.",
+      "c.noreadme": "This repository has no README.", "c.ghdown": "GitHub is not responding right now. Use the repository link above."
     },
-    ru: { "c.copy": "копировать", "c.copied": "скопировано" }
+    ru: { "c.copy": "копировать", "c.copied": "скопировано",
+      "c.dl": "↓ скачать", "c.issues": "сообщить о баге", "c.upd": "обновлено",
+      "c.noreadme": "README в репозитории нет.", "c.ghdown": "GitHub сейчас не отвечает. Откройте репозиторий по ссылке выше." }
   };
 
   var RU = {};
@@ -63,6 +69,7 @@
     if (title) document.title = title; else if (l === "ru" && RU.__title) document.title = RU.__title;
     document.querySelectorAll(".lang button").forEach(function (b) { b.classList.toggle("on", b.dataset.lang === l); });
     window.SiteLang = l;
+    document.dispatchEvent(new Event("site:lang"));
   }
   function set(l) { try { localStorage.setItem(KEY, l); } catch (e) {} apply(l); }
   window.Site = { set: set, lang: lang, t: function (k) { return t(window.SiteLang || "ru", k); } };
@@ -90,24 +97,6 @@
           fill(d.tag_name);
         })
         .catch(function () {});
-    });
-  }
-
-  /* hub filters */
-  function filters() {
-    var btns = document.querySelectorAll(".filters button");
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        btns.forEach(function (x) { x.classList.toggle("on", x === b); });
-        var f = b.dataset.f, n = 0;
-        document.querySelectorAll(".row").forEach(function (r) {
-          var show = f === "all" || r.dataset.p.split(" ").indexOf(f) >= 0;
-          r.classList.toggle("hide", !show);
-          if (show) n++;
-        });
-        var c = document.getElementById("count");
-        if (c) c.textContent = n;
-      });
     });
   }
 
@@ -160,6 +149,6 @@
       b.addEventListener("click", function () { set(b.dataset.lang); });
     });
     apply(lang());
-    releases(); filters(); gallery(); copies(); reveal();
+    releases(); gallery(); copies(); reveal();
   });
 })();
